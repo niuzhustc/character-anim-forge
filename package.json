@@ -1,5 +1,5 @@
 {
-  "name": "character-anim-forge",
+  "name": "characterx",
   "version": "0.1.0",
   "private": false,
   "description": "Standalone AI pipeline that turns a text prompt (optionally plus a character concept image) into a transparent-background 6×5 character sprite sheet with Phaser-ready animation metadata.",

@@ -29,8 +29,8 @@
 
 ```bash
 # 1. 克隆
-git clone https://github.com/niuzhustc/character-anim-forge
-cd character-anim-forge
+git clone https://github.com/niuzhustc/CharacterX
+cd CharacterX
 
 # 2. 装依赖（sharp + dotenv）
 npm install
@@ -96,7 +96,7 @@ npm run generate:character -- "现代都市青年女性" --name 顾遥 --role �
 程序化 API 里对应 `referenceImage` 字段，值可以是文件路径字符串或 `Buffer`：
 
 ```js
-import { runCharacterPipeline } from "character-anim-forge";
+import { runCharacterPipeline } from "characterx";
 
 await runCharacterPipeline({
   description: "现代都市青年女性",
@@ -265,7 +265,7 @@ npm run generate:character:batch -- --config examples/characters.json --skip mer
 ## 作为库调用（程序化 API）
 
 ```js
-import { runCharacterPipeline } from "character-anim-forge";
+import { runCharacterPipeline } from "characterx";
 
 // 模式 1：纯 prompt
 await runCharacterPipeline({
@@ -303,7 +303,7 @@ await runCharacterPipeline({
 { id: string, outputDir: string, metadata: object }
 ```
 
-调用前确保 `.env` 已配置（`import "character-anim-forge"` 不会自动 `loadEnv`；如直接通过 src/ 路径调用则会）。见 `examples/quickstart.mjs`。
+调用前确保 `.env` 已配置（`import "characterx"` 不会自动 `loadEnv`；如直接通过 src/ 路径调用则会）。见 `examples/quickstart.mjs`。
 
 ---
 
@@ -377,7 +377,7 @@ output/characters/
 ## 目录结构
 
 ```
-character-anim-forge/
+characterx/
 ├── src/
 │   ├── character/                # 角色动画管线
 │   │   ├── index.mjs             #   入口 + runCharacterPipeline()

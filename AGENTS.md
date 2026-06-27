@@ -1,4 +1,4 @@
-# AGENTS.md — character-anim-forge
+# AGENTS.md — CharacterX
 
 Standalone Node.js (ESM, `>=18`) pipeline that turns a text prompt (+ optional reference image) into a transparent-background 6×5 character sprite sheet with Phaser-ready animation metadata.
 
@@ -39,8 +39,8 @@ npm run generate:character -- "20多岁青年，棕色短发，绿色斗篷" \
 
 Programmatic API (does **not** auto-load `.env` — call `loadEnv()` first if you went straight through `src/`):
 ```js
-import { loadEnv } from "character-anim-forge/src/shared/paths.mjs"; // or your own dotenv
-import { runCharacterPipeline } from "character-anim-forge";
+import { loadEnv } from "characterx/src/shared/paths.mjs"; // or your own dotenv
+import { runCharacterPipeline } from "characterx";
 loadEnv();
 await runCharacterPipeline({ description, name, role, referenceImage });
 ```

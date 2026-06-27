@@ -1,8 +1,8 @@
 /**
- * Character Anim Forge — entry point for programmatic use.
+ * CharacterX — entry point for programmatic use.
  *
  * Import the pipeline directly:
- *   import { runCharacterPipeline } from "character-anim-forge";
+ *   import { runCharacterPipeline } from "characterx";
  *
  * The pipeline requires a configured .env (IMAGE_GEN_*) before invocation.
  */
