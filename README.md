@@ -29,7 +29,7 @@
 
 ```bash
 # 1. 克隆
-git clone https://github.com/<your-username>/character-anim-forge
+git clone https://github.com/niuzhustc/character-anim-forge
 cd character-anim-forge
 
 # 2. 装依赖（sharp + dotenv）
