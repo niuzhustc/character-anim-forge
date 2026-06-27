@@ -1,0 +1,25 @@
+node_modules/
+.env
+
+# Whitelist: ship the 3 showcase character dirs (and their index) as
+# example output. Nested re-include is needed because git's `!` rule
+# only un-ignores one level — so we re-include `output/characters/`,
+# re-ignore its contents, then re-include just the 3 dirs and the
+# index. Without this dance, sibling files (e.g. `spritesheets/`,
+# `output/.uploads/`) would also be tracked.
+output/*
+!output/characters/
+output/characters/*
+!output/characters/characters.json
+!output/characters/祢豆子/
+!output/characters/祢豆子/**
+!output/characters/蝴蝶忍/
+!output/characters/蝴蝶忍/**
+!output/characters/我妻善逸/
+!output/characters/我妻善逸/**
+
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

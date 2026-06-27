@@ -1,0 +1,36 @@
+{
+  "id": "test_豆子",
+  "name": "弥豆子",
+  "description": "20多岁女性（偏少女气质），长黑发微卷并在发梢处渐变橙红色，粉色瞳孔（带细小高光），嘴部咬着一根竹制口枷，神情安静温柔但带有潜在的妖异感。身穿粉色渐变和服，搭配黑色外层羽织，和服上有细致的麻叶纹样装饰，整体色调柔和偏暖。赤足或传统草鞋，姿态自然站立或轻微前倾。Q版比例，头身比1:3，大头小身体，日漫风格，高精度角色立绘，全身像，柔光渲染，背景简洁（浅粉或浅米色渐变），突出角色氛围与治愈感。\n",
+  "createdAt": "2026-06-26T16:37:57.479Z",
+  "frameWidth": 170,
+  "frameHeight": 204,
+  "columns": 6,
+  "rows": 5,
+  "animations": {
+    "walk-left": {
+      "start": 0,
+      "end": 5,
+      "frameRate": 8
+    },
+    "walk-down": {
+      "start": 6,
+      "end": 11,
+      "frameRate": 8
+    },
+    "walk-up": {
+      "start": 12,
+      "end": 17,
+      "frameRate": 8
+    },
+    "idle-front": {
+      "frame": 18
+    },
+    "idle-back": {
+      "frame": 19
+    },
+    "idle-left": {
+      "frame": 20
+    }
+  }
+}

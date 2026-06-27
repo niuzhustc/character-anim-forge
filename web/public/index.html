@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Character Anim Forge · Web UI</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">▣</span>
+        <span class="title">Character Anim Forge</span>
+        <span class="subtitle">本地管线控制台</span>
+      </div>
+      <nav class="tabs" id="tabs">
+        <button data-tab="generate" class="tab active">生成 Generate</button>
+        <button data-tab="library" class="tab">角色库 Library</button>
+        <button data-tab="config" class="tab">配置 Config</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ── Generate ── -->
+      <section class="panel" data-panel="generate">
+        <div class="grid-2">
+          <form id="generate-form" class="card">
+            <h2>新建角色 New character</h2>
+
+            <label>
+              <span>外观描述 description <em>*</em></span>
+              <textarea name="description" rows="4" required
+                placeholder="20多岁青年，棕色短发，绿色斗篷，皮甲，精力充沛的表情。Q版比例。"></textarea>
+            </label>
+
+            <div class="row">
+              <label>
+                <span>显示名 name</span>
+                <input name="name" type="text" placeholder="勇者（留空取描述前 20 字）" />
+              </label>
+              <label>
+                <span>角色定位 role</span>
+                <input name="role" type="text" placeholder="主角 / 城门守卫 / ..." />
+              </label>
+            </div>
+
+            <label>
+              <span>世界视觉背景 world visual context</span>
+              <input name="worldVisualContext" type="text"
+                placeholder="俯视角 2D 像素风奇幻小镇，明亮卡通色调" />
+            </label>
+
+            <label>
+              <span>所属 IP / 作品 ip source</span>
+              <input name="ipSource" type="text" placeholder="无 / 漫威 / 赛博朋克2077 ..." />
+            </label>
+
+            <label class="file">
+              <span>角色外观参考图 reference image（可选）</span>
+              <input name="referenceImage" type="file" accept="image/*" />
+              <small>会作为第 2 张图与内置布局参考图一起送给模型</small>
+            </label>
+
+            <div class="actions">
+              <button type="submit" class="primary" id="run-btn">开始生成 ▶</button>
+              <span id="run-status" class="muted"></span>
+            </div>
+          </form>
+
+          <div class="card">
+            <h2>管线进度 Pipeline</h2>
+            <div class="log" id="log"></div>
+            <div class="result" id="result" hidden>
+              <h3>产物</h3>
+              <div class="result-grid">
+                <div>
+                  <div class="muted">透明背景</div>
+                  <a id="result-sheet" target="_blank">spritesheet.png</a>
+                </div>
+                <div>
+                  <div class="muted">原始（绿幕）</div>
+                  <a id="result-raw" target="_blank">spritesheet-raw.png</a>
+                </div>
+                <div>
+                  <div class="muted">元数据</div>
+                  <a id="result-meta" target="_blank">metadata.json</a>
+                </div>
+              </div>
+              <button type="button" id="open-library">在角色库中查看 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Library ── -->
+      <section class="panel" data-panel="library" hidden>
+        <div class="card">
+          <div class="library-head">
+            <h2>角色库 Library</h2>
+            <button type="button" id="refresh-library">↻ 刷新</button>
+          </div>
+          <div id="library-list" class="library-list">
+            <p class="muted">加载中...</p>
+          </div>
+        </div>
+
+        <div class="card" id="library-detail" hidden>
+          <h2 id="detail-name">角色详情</h2>
+          <div class="muted" id="detail-meta-summary"></div>
+          <div class="sheet-wrap">
+            <canvas id="sheet-canvas"></canvas>
+          </div>
+          <div class="player">
+            <label>动画
+              <select id="anim-select"></select>
+            </label>
+            <button type="button" id="play-btn">▶ 播放</button>
+            <span class="muted" id="player-info"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Config ── -->
+      <section class="panel" data-panel="config" hidden>
+        <div class="card">
+          <h2>环境配置 .env</h2>
+          <p class="muted">
+            这里改的是 <code id="env-path">.env</code>，保存后下次生成会立刻生效（生成走的是子进程，每次重新读 .env）。
+            <strong>API Key 会以明文保存在本机磁盘，不要把本服务暴露到公网。</strong>
+          </p>
+          <form id="config-form">
+            <div id="config-fields"></div>
+            <div class="actions">
+              <button type="button" id="config-reload">↻ 重新读取</button>
+              <button type="submit" class="primary">保存 Save</button>
+              <span id="config-status" class="muted"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

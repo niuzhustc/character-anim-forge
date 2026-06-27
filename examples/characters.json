@@ -1,0 +1,30 @@
+{
+  "_comment": "Example batch config for the character spritesheet pipeline. Each entry needs at least `id`, `name`, and `description` (appearance). `role`, `ipSource`, and the top-level `worldVisualContext` are optional but feed the prompt. `referenceImage` (optional, per-character) is a local path to a character concept / photo / sketch that the pipeline will send to the model in addition to the built-in 6×5 layout reference.",
+  "worldVisualContext": "俯视角 2D 像素风奇幻小镇，明亮卡通色调，干净矢量描边。仅作为全局美术气质参考，每个角色仍以自身设定为准。",
+  "characters": [
+    {
+      "id": "hero",
+      "name": "勇者",
+      "role": "玩家主角，年轻的冒险者",
+      "description": "20多岁青年，棕色短发，绿色斗篷，皮甲，腰间佩剑，精力充沛的表情。Q版比例。",
+      "ipSource": "无",
+      "referenceImage": null
+    },
+    {
+      "id": "merchant",
+      "name": "商人",
+      "role": "小镇杂货店老板，精明健谈",
+      "description": "40多岁微胖男性，秃顶，络腮胡，穿华丽紫色长袍，腰挂钱袋，笑容满面。Q版比例。",
+      "ipSource": "无",
+      "referenceImage": null
+    },
+    {
+      "id": "guard",
+      "name": "守卫",
+      "role": "城门守卫，严肃尽责",
+      "description": "30多岁高大男性，黑色短发，银色半身甲，手持长枪，站姿笔挺，严肃表情。Q版比例。",
+      "ipSource": "无",
+      "referenceImage": null
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "character-anim-forge",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Standalone AI pipeline that turns a text prompt (optionally plus a character concept image) into a transparent-background 6×5 character sprite sheet with Phaser-ready animation metadata.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "generate:character": "node src/character/index.mjs",
+    "generate:character:batch": "node src/character/batch.mjs",
+    "slice:character": "node src/character/slice-spritesheet.mjs",
+    "erase:bottom-row": "node src/character/erase-bottom-row.mjs",
+    "example": "node examples/quickstart.mjs",
+    "web": "node web/server.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.22.2",
+    "multer": "^2.2.0",
+    "sharp": "^0.32.6"
+  },
+  "main": "index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./character": "./src/character/index.mjs"
+  }
+}

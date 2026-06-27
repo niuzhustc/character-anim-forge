@@ -1,0 +1,36 @@
+{
+  "id": "test_蝴蝶忍",
+  "name": "蝴蝶忍",
+  "description": "20多岁女性，黑紫渐变短发，紫色瞳孔，面带温柔微笑，身穿《鬼灭之刃》虫柱制服（白色羽织外套，蝴蝶翅膀渐变紫色花纹），内穿深色鬼杀队队服，手持日轮刀（细长刀身，紫色刀柄，蝴蝶主题装饰），整体气质优雅、安静但带有危险感。Q版比例，头身比约1:3，大头小身体，日漫风格，高精度，干净线条，柔和光影，角色立绘，全身像，纯色或浅色背景。\n",
+  "createdAt": "2026-06-26T16:08:22.027Z",
+  "frameWidth": 170,
+  "frameHeight": 204,
+  "columns": 6,
+  "rows": 5,
+  "animations": {
+    "walk-left": {
+      "start": 0,
+      "end": 5,
+      "frameRate": 8
+    },
+    "walk-down": {
+      "start": 6,
+      "end": 11,
+      "frameRate": 8
+    },
+    "walk-up": {
+      "start": 12,
+      "end": 17,
+      "frameRate": 8
+    },
+    "idle-front": {
+      "frame": 18
+    },
+    "idle-back": {
+      "frame": 19
+    },
+    "idle-left": {
+      "frame": 20
+    }
+  }
+}
